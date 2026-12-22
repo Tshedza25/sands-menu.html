@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sands - Pay</title>
+<style>
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#F2F2F2}
+.top{padding:22px 0 14px;text-align:center;background:#fff;font-size:30px;font-weight:bold;color:#0A1E50}
+.wrap{background:#fff;margin:12px;border-radius:14px;padding:16px;box-shadow:0 1px 4px #ddd}
+.totalbox{display:flex;justify-content:space-between;align-items:center}
+.totalbox span:first-child{background:#F5F5F5;padding:10px 18px;border-radius:8px;font-weight:bold;font-size:18px}
+h2{padding:10px 16px 0;color:#0A1E50;font-size:22px}
+.pay{margin:10px 16px;background:#fff;border:1.5px solid #ddd;border-radius:12px;padding:16px;display:flex;justify-content:space-between;align-items:center;font-weight:bold;color:#0A1E50;font-size:17px;cursor:pointer}
+.pay b{font-size:20px}.visa{color:#1A1F71}.mc{color:#EB001B}.gpay{background:#000;color:#fff;border-color:#000;justify-content:center;font-size:20px}.gpay span{color:#fff}
+.g{color:#4285F4}.r{color:#EA4335}.y{color:#FBBC05}.gr{color:#34A853}
+.samsung{background:#000;color:#fff;padding:6px 10px;border-radius:4px;font-size:13px}
+.absa{color:#E4002B}.zapper{color:#005EB8;font-size:26px;font-style:italic}
+.snap{color:#0070BE}.scan{color:#E4002B}
+.trans{padding:6px 16px;color:#555}.trans b{color:#000;display:block;margin-top:4px}
+.cancel{margin:22px auto;display:block;padding:13px 34px;border:2.5px solid #0A1E50;background:#fff;color:#0A1E50;border-radius:10px;font-weight:bold;font-size:18px}
+.badges{text-align:center;color:#999;font-size:12px;padding:10px}
+.blue{background:#0070BE;color:#fff;padding:24px 18px;text-align:center}
+.blue a{color:#fff}
+.foot{text-align:center;color:#777;padding:12px;background:#EFEFEF;border-radius:20px;margin:12px auto;width:220px}
+</style></head><body>
+<div class="top">Sands Kitchen n Chill</div>
+<div class="wrap"><div class="totalbox"><span id="totalTxt">Total: &nbsp; R395.00</span><span>Purchase details ⌄</span></div></div>
+<div class="wrap"><h2 style="padding:0">How will you be paying today?</h2>
+<div class="pay" style="margin:14px 0 0" onclick="go('Card')"><span>Credit & Cheque card</span><span><b class="visa">VISA</b> <b style="color:#EB001B">●</b><b style="color:#F79E1B">●</b> <b style="color:#003087;font-size:14px">AMEX</b></span></div>
+<div class="pay" style="margin:14px 0 0" onclick="go('Apple Pay')"><span style="margin:auto;font-size:22px">Pay with  Pay</span></div>
+<div class="pay" style="margin:14px 0 0" onclick="go('Samsung Pay')"><span>Samsung Pay</span><span class="samsung">SAMSUNG Pay ›</span></div>
+<div class="pay gpay" style="margin:14px 0 0" onclick="go('Google Pay')"><span>Pay with <span class="g">G</span> <span style="color:#fff">Pay</span></span></div>
+<div class="pay" style="margin:14px 0 0" onclick="go('Instant EFT')"><span>Instant EFT</span><span style="color:#0070BE">instant<b>EFT</b> <small>by payfast</small></span></div>
+<div class="pay" style="margin:14px 0 0" onclick="go('Absa Pay')"><span>Absa Pay</span><span class="absa">◉ absa Pay</span></div>
+<div class="pay" style="margin:14px 0 0" onclick="go('SnapScan')"><span>SnapScan</span><span class="snap">◉ SnapScan</span></div>
+<div class="pay" style="margin:14px 0 0" onclick="go('Zapper')"><span>Zapper</span><span class="zapper">zapper.</span></div>
+<div class="pay" style="margin:14px 0 0" onclick="go('Bank QR')"><span>Bank QR Code Apps</span><span>⊞ ⓘ</span></div>
+<div class="pay" style="margin:14px 0 0" onclick="go('Scan to Pay')"><span>Scan to Pay</span><span class="scan">⊞ scan to pay<br><small style="color:#555">Powered by Ukheshe</small></span></div>
+</div>
+<div class="trans">Transacting as:<b id="emailTxt">mbedzitshedzamr@gmail.com</b><span style="float:right;color:#0070BE;margin-top:-20px">Change</span></div>
+<button class="cancel" onclick="history.back()">Cancel Transaction</button>
+<div class="badges">🛡 3D SECURE &nbsp; 🔒 SECURE &nbsp; Entrust &nbsp; McAfee SECURE</div>
+<div class="blue"><b>Need help? Please contact Sands Kitchen n Chill<br>for assistance</b><br><br>PCI DSS Service Provider Level 1 Compliant.<br><a href="#">End User Agreement</a> and <a href="#">Privacy Policy</a><br><br>Payfast handles secure online payments<br>on behalf of Sands Kitchen n Chill.<br>By transacting with PayFast, you acknowledge<br>that you have read and agree to the terms<br>of our End User Agreement.</div>
+<div class="foot">payment.payfast.io</div>
+<script>
+let p=new URLSearchParams(location.search);
+let total=p.get('total')||'395.00';
+let email=p.get('email')||'mbedzitshedzamr@gmail.com';
+document.getElementById('totalTxt').innerHTML='Total: &nbsp; R'+total;
+document.getElementById('emailTxt').innerText=email;
+function go(m){ alert(m+" - SANDS R"+total+"\n\nDEMO: This is the look.\nREAL: Owner's Payfast will open here and take real money."); }
+</script></body></html>
