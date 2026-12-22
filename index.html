@@ -137,7 +137,8 @@ function placeOrder(){
  // window.location.href="https://www.payfast.co.za/eng/process?merchant_id=YOUR_ID&merchant_key=YOUR_KEY&amount="+c.total+"&item_name=Sands Order Table "+t;
  // For now: open WhatsApp
  // window.open("https://wa.me/27XXXXXXXXX?text="+msg,"_blank");
- alert("DEMO: Order sent! In real version this opens Payfast R"+c.total+" + WhatsApp to kitchen");
+  alert("DEMO: Order sent! In real version this opens Payfast R"+c.total+" + WhatsApp to kitchen");
+ window.location.href="pay.html?total="+c.total+"&email="+document.getElementById('email').value;
  window.scrollTo(0,0);
 }
 function showKitchen(){document.getElementById('donePage').classList.add('hidden'); document.getElementById('kitchenPage').classList.remove('hidden');}
